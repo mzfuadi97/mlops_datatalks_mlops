@@ -324,6 +324,23 @@ assigned by Render.
 `render.yaml` in the repo can be used for Blueprint deployments with the same
 settings.
 
+### 7.2 Redeploying after a push (manual trigger)
+
+Auto-deploy webhook is not connected for this service, so after `git push`
+trigger a deploy manually — either with the Render CLI (logged in via
+`render login`):
+
+```bash
+render deploys create srv-dcmsot6c6qcc73bcgvv0 --wait --confirm
+```
+
+or in the Render Dashboard: service **nova-group-predictor** → **Manual Deploy**
+→ **Deploy latest commit**. Then verify with:
+
+```bash
+python test_service.py https://nova-group-predictor.onrender.com
+```
+
 > Note: **Hugging Face Spaces** now requires the PRO plan to create Docker or
 > Gradio Spaces (free accounts only get Static Spaces), so it is no longer used
 > for this project. **Koyeb / Fly.io / Google Cloud Run** require a credit card
