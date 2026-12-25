@@ -1,0 +1,9 @@
+key,value
+selected_model,random_forest
+dataset_rows,11819
+train_rows,9455
+test_rows,2364
+test_accuracy,0.8782
+test_macro_f1,0.8558019079459811
+random_state,42
+test_size,0.2

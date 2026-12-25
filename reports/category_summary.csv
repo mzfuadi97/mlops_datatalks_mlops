@@ -1,0 +1,181 @@
+main_category,products,mean_additives_n,mean_energy_kcal,mean_sugars_g,mean_salt_g,share_nova_4_pct,accuracy
+plant-based-foods-and-beverages,2864,0.97,238.42,9.28,0.91,42.07,0.9295
+dairies,1884,1.31,248.6,5.09,1.08,45.12,0.9666
+meats-and-their-products,1747,2.01,185.74,0.86,1.77,76.82,0.9662
+snacks,1476,3.3,420.87,33.04,0.57,90.79,0.981
+unknown,859,2.55,279.67,14.85,1.37,100.0,1.0
+beverages-and-beverages-preparations,693,1.0,71.44,8.32,0.1,49.93,0.8687
+seafood,480,0.99,182.6,0.88,1.24,40.0,0.9438
+meals,340,2.79,161.88,2.72,1.18,85.59,0.9853
+condiments,293,1.85,208.17,9.64,5.69,61.43,0.9386
+desserts,233,4.49,236.14,23.2,0.51,97.85,0.9914
+frozen-foods,187,2.49,225.36,8.42,0.91,79.14,0.9572
+breakfasts,117,1.37,405.68,49.29,0.18,61.54,1.0
+spreads,77,2.25,356.72,1.28,1.28,50.65,0.987
+canned-foods,69,2.0,126.93,2.03,1.27,85.51,0.9855
+sweeteners,54,0.2,334.55,85.47,0.03,16.67,0.9815
+sandwiches,42,6.95,246.24,3.44,1.35,97.62,0.9762
+fish-and-meat-and-eggs,38,1.29,418.1,1.21,1.63,15.79,0.9737
+beverages,33,1.42,46.55,3.47,0.03,51.52,0.8788
+food-additives,28,1.71,125.59,8.0,5.62,78.57,0.9643
+fats,19,1.21,717.66,7.46,0.49,42.11,0.8947
+cooking-helpers,18,3.22,193.72,22.71,0.68,100.0,1.0
+eggs-and-their-products,16,0.0,149.75,1.3,0.4,0.0,1.0
+dietary-supplements,15,1.8,329.09,9.92,0.28,93.33,1.0
+pies,13,4.69,248.69,16.91,0.63,92.31,1.0
+dried-products,12,2.33,115.79,3.75,9.32,91.67,1.0
+farming-products,9,0.56,111.87,0.26,0.27,11.11,1.0
+sweet-pies,9,4.78,243.64,14.6,0.13,100.0,1.0
+crepes-and-galettes,6,2.17,236.83,12.05,1.05,50.0,1.0
+food-decorations,5,4.4,422.8,86.32,0.02,100.0,1.0
+terrines,4,2.0,278.0,0.97,1.58,100.0,1.0
+meat-alternatives,4,3.5,263.0,1.4,2.23,100.0,1.0
+baby-foods,4,1.25,258.33,12.6,0.13,50.0,0.75
+cocoa-and-its-products,3,0.33,277.0,4.0,0.08,0.0,1.0
+specific-products,3,6.67,196.19,33.05,0.03,66.67,1.0
+Mascarpone au gorgonzola,3,0.33,384.33,0.5,0.73,0.0,1.0
+groceries,3,0.67,376.0,3.4,1.27,33.33,1.0
+bread-coverings,3,3.0,270.67,47.57,0.14,100.0,1.0
+meal-kits,2,3.0,231.5,2.3,1.95,100.0,1.0
+viande-porc-salee,2,4.0,186.0,1.0,4.06,100.0,1.0
+de:kaudragees,2,4.0,385.1,74.85,0.0,100.0,1.0
+broths,2,1.0,4.0,0.3,0.95,100.0,1.0
+Caillettes,2,2.0,244.5,1.9,1.77,100.0,1.0
+chips-and-fries,2,1.5,393.5,0.65,0.89,100.0,1.0
+Crêpes fraîches,2,0.0,281.0,14.86,0.32,0.0,1.0
+Salade de museau,2,4.0,172.0,0.5,1.3,100.0,1.0
+syrups,2,0.0,314.5,74.75,0.0,50.0,1.0
+de:weizenfladen,2,2.0,292.63,1.41,1.19,100.0,1.0
+crepes-and-pancakes,2,2.0,365.0,28.5,1.34,50.0,1.0
+salted-snacks,2,2.0,66.5,0.0,3.83,50.0,1.0
+Emince de dinde,2,2.0,107.0,1.0,1.02,100.0,1.0
+dont-sucres-0-5g,1,0.0,347.0,0.0,1.3,0.0,1.0
+AOP,1,0.0,367.0,0.5,2.0,0.0,1.0
+de:zitronenteegetrank,1,1.0,39.0,9.4,0.02,100.0,1.0
+de:wurst-aufschnitt,1,3.0,88.0,5.9,2.5,100.0,1.0
+de:vanillinzucker,1,0.0,392.0,98.0,0.0,100.0,1.0
+de:toskanische Gebäckmischung,1,1.0,376.0,28.0,0.41,100.0,1.0
+de:sesamstangen,1,2.0,383.0,1.0,3.3,100.0,1.0
+de:salzgebäck,1,2.0,389.0,1.7,5.0,100.0,1.0
+de:milchdessert-mit-schokolade-und-haselnuss,1,3.0,144.0,12.0,0.18,100.0,1.0
+de:meerrettich,1,4.0,256.0,6.0,0.7,100.0,1.0
+de:löslicher-kaffee,1,1.0,34.0,5.6,0.12,100.0,1.0
+de:leberknödel,1,2.0,0.0,0.0,0.0,100.0,1.0
+de:käsezubereitungen,1,0.0,337.0,1.5,1.7,100.0,1.0
+dried-sausages,1,1.0,505.0,6.6,3.7,100.0,1.0
+glacages,1,2.0,263.5,64.0,0.07,100.0,1.0
+el:γαλακτοκομικά,1,0.0,361.0,0.0,2.5,0.0,1.0
+skewers,1,2.0,193.0,1.6,1.5,100.0,1.0
+prepackaged-lettuce,1,0.0,0.0,0.0,0.0,0.0,1.0
+ro:Paine toast,1,1.0,0.0,2.1,1.2,0.0,1.0
+ro:iaurt,1,0.0,92.0,7.4,0.12,0.0,0.0
+ro:produs-din-carne-afumată,1,8.0,0.0,1.65,2.2,100.0,1.0
+ru:булочки,1,8.0,402.0,0.0,0.0,100.0,1.0
+salads,1,5.0,87.0,9.0,0.5,100.0,1.0
+strawberry-licorice,1,8.0,0.0,46.5,0.89,100.0,1.0
+es:Chocolatinas,1,1.0,530.0,58.0,0.15,100.0,1.0
+tabouleh-salad,1,1.0,0.0,1.0,1.05,0.0,0.0
+tomme-de-savoie-igp,1,0.0,0.0,0.0,0.0,0.0,1.0
+trimmed-beans,1,0.0,0.0,0.0,0.0,0.0,1.0
+vegan-products,1,1.0,144.0,1.0,1.1,100.0,1.0
+viandes-bbq,1,4.0,0.0,0.0,0.0,100.0,1.0
+whole-wheat-penne-rigate,1,0.0,349.6,2.7,0.02,0.0,1.0
+pl:golonka,1,10.0,233.0,0.0,0.0,100.0,1.0
+pl:Paste,1,6.0,469.0,5.4,1.8,100.0,1.0
+pastas-and-dumplings,1,1.0,134.0,5.1,1.7,100.0,1.0
+passionfruit-pulp,1,1.0,0.0,18.7,0.05,100.0,1.0
+nl:sorbet ijs,1,5.0,118.0,25.6,0.03,100.0,1.0
+nl:boterhamspread,1,0.0,0.0,4.1,1.2,0.0,1.0
+mexican-food,1,3.0,0.0,4.4,2.92,100.0,1.0
+joghurt,1,0.0,112.0,16.7,0.13,0.0,1.0
+it:Vellutata,1,1.0,49.0,2.6,1.0,100.0,1.0
+it:Tarallini,1,0.0,423.0,1.2,2.8,0.0,1.0
+de:hähnchen,1,0.0,95.0,0.7,0.42,100.0,1.0
+fresh-mango,1,0.0,0.0,0.0,0.0,0.0,1.0
+fi:Protein drink,1,1.0,67.3,7.4,0.1,100.0,1.0
+escalope de dinde,1,0.0,109.0,0.5,0.1,0.0,1.0
+es:puffed-corn-with-chocolate,1,0.0,474.0,42.1,0.13,100.0,1.0
+es:lacteosos,1,0.0,33.96,4.81,1.2,0.0,1.0
+es:Kefir-de-leche-de-cabra,1,0.0,74.0,4.0,0.1,0.0,1.0
+de:kartoffelpuffer,1,0.0,171.7,2.0,1.5,100.0,1.0
+de:Knabberei,1,2.0,399.0,2.5,9.4,0.0,1.0
+de:früchtetee,1,0.0,0.0,0.0,0.0,100.0,0.0
+de:fingerfood,1,4.0,167.0,1.3,1.5,100.0,1.0
+E,1,2.0,439.0,27.0,0.98,100.0,1.0
+Entremet,1,1.0,91.0,13.3,0.13,100.0,1.0
+Farcis poitevins,1,0.0,170.0,1.0,0.54,0.0,1.0
+Fermentierte Lebensmittel,1,0.0,240.0,3.0,0.0,0.0,1.0
+Feuilleté nature,1,4.0,500.0,5.0,1.5,100.0,1.0
+Fromage Fondu Allégé,1,1.0,206.0,6.8,0.3,0.0,1.0
+Fromages,1,0.0,168.0,0.0,1.1,0.0,1.0
+Glaces chocolat vanille,1,5.0,292.0,25.7,0.09,100.0,1.0
+Groceries,1,8.0,283.0,3.4,1.0,100.0,1.0
+Génoises fourrées au lait,1,4.0,422.0,29.5,0.61,100.0,1.0
+Hefeteig-Knödel mit Pflaumenmusfüllung,1,1.0,266.0,13.0,0.28,100.0,1.0
+Hergestellt aus 50g Früchten je 100g Gesamtzukergehalt 55g je 100g,1,2.0,250.0,54.0,0.04,100.0,1.0
+Kits pour enchiladas,1,1.0,167.0,0.8,3.15,100.0,1.0
+Levures,1,1.0,0.0,0.0,0.0,100.0,1.0
+Madeira Cake,1,5.0,433.0,26.0,0.64,100.0,1.0
+Manchons de canard,1,0.0,308.0,0.0,1.5,0.0,1.0
+Maïs pour pop corn,1,0.0,376.0,1.4,0.01,100.0,1.0
+Désert prêt à la préparation,1,2.0,81.0,12.0,0.12,100.0,1.0
+Crotte de chocolat lait fourrée praliné,1,0.0,544.0,60.0,0.17,0.0,1.0
+Crakers,1,1.0,420.0,4.7,1.22,100.0,1.0
+Brandy Snaps,1,3.0,0.0,55.0,0.45,100.0,1.0
+Andouille de Guéménée,1,2.0,233.0,0.5,1.9,100.0,1.0
+Assaisonnement poisson,1,1.0,96.0,0.3,0.8,100.0,1.0
+Auf Fleisch basierende Lebensmittel,1,3.0,283.0,0.3,1.67,100.0,1.0
+Biscuits au beurre,1,3.0,487.0,35.0,0.8,100.0,1.0
+Biscuits fourrés au lait et nappés de chocolat au lait,1,5.0,497.2,34.0,0.6,100.0,1.0
+Bouillon de poulet,1,3.0,4.0,0.5,1.1,100.0,1.0
+Bouillons de poule,1,3.0,0.0,0.0,0.0,100.0,1.0
+Canapés brioché,1,2.0,305.0,11.0,1.1,100.0,1.0
+Condiments  Vinaigres  Vinaigres d'alcools,1,1.0,13.0,5.0,0.0,0.0,1.0
+Cappuccino viennois,1,1.0,51.7,6.7,0.16,100.0,1.0
+Champignons au vinaigre,1,0.0,247.0,0.5,0.0,0.0,0.0
+Charcuteries,1,0.0,158.67,1.5,1.9,100.0,0.0
+Cheese twists,1,0.0,503.33,4.9,1.65,0.0,1.0
+Chocolate moose,1,6.0,221.0,19.6,0.1,100.0,1.0
+Cochon braisé aux lentilles,1,1.0,124.0,1.4,0.8,100.0,1.0
+Comidas fermentadas,1,0.0,389.0,0.5,1.2,0.0,1.0
+Mendiants exotic,1,0.0,407.0,42.0,0.01,0.0,0.0
+Mélanges de biscuits soufflés,1,5.0,399.0,2.6,0.82,100.0,1.0
+Noix de jambons secs,1,1.0,148.0,1.0,4.8,0.0,1.0
+de:Fruchtriegel,1,0.0,337.0,51.0,0.14,100.0,1.0
+biscuits-gaufrette-fourre,1,0.0,526.0,43.6,0.18,100.0,1.0
+bohnen,1,0.0,337.0,1.4,0.01,0.0,1.0
+breaded-products,1,3.0,220.0,2.4,0.98,100.0,1.0
+canned-peaches,1,1.0,0.0,9.5,0.0,0.0,1.0
+chocolate-sultanas,1,3.0,0.0,0.0,0.0,100.0,1.0
+corn-snacks,1,0.0,0.0,0.0,0.0,0.0,1.0
+de:Eiweissbrot,1,0.0,228.0,3.7,1.3,100.0,1.0
+Aliments d'origine végétale,1,0.0,352.0,0.5,0.01,0.0,1.0
+asian-cooking,1,3.0,0.0,3.0,0.29,100.0,1.0
+de:Sahne-kefir,1,0.0,0.0,0.0,0.0,0.0,1.0
+de:Salatmischung,1,2.0,52.0,5.5,0.59,100.0,1.0
+de:Wurstaufstrich,1,3.0,415.0,0.5,2.8,100.0,1.0
+de:brechbohnen,1,1.0,25.3,0.8,0.76,0.0,1.0
+de:cevapcici,1,2.0,243.0,0.7,1.4,100.0,1.0
+de:eier-salat,1,0.0,124.2,14.0,0.1,100.0,1.0
+de:erdnüsse-im-teigmantel,1,1.0,512.0,9.1,2.3,100.0,1.0
+biscuits-aperitif-au-fromage,1,1.0,532.0,6.8,1.8,100.0,1.0
+almond-fingers,1,7.0,0.0,0.0,0.0,100.0,1.0
+Olives vertes dénoyautées farcies aux amandes,1,3.0,74.0,0.0,0.94,0.0,1.0
+Rostlinná pomazánka,1,1.0,330.0,1.2,1.25,100.0,1.0
+Paupiettes saumon-st jacques-poireau,1,8.0,161.0,0.9,0.8,100.0,1.0
+Petits oignons au vinaigre,1,1.0,27.0,2.2,0.7,100.0,0.0
+Plats préparés,1,2.0,283.0,3.4,1.6,100.0,1.0
+Pralines aux cacahuètes,1,0.0,532.0,44.0,0.0,100.0,1.0
+Purée ou coulis de fruit,1,0.0,84.18,14.84,0.01,0.0,0.0
+Pâté de jambon,1,3.0,330.0,0.5,1.8,100.0,1.0
+Qualité supérieure cuit fumé,1,2.0,147.0,0.5,1.9,100.0,1.0
+Rôti poissons,1,2.0,173.0,0.5,0.57,100.0,1.0
+Tête roulée sauce vinaigrette,1,6.0,184.0,0.5,15.0,100.0,1.0
+Sachet-de-preparation-entremets,1,2.0,102.0,15.0,0.11,100.0,1.0
+Salade a tartiner,1,9.0,0.0,0.0,0.0,100.0,1.0
+Sauce brazil,1,3.0,496.0,18.0,1.1,100.0,1.0
+Sauce brazilian,1,4.0,582.0,13.4,1.23,100.0,1.0
+Snacks salées,1,5.0,559.0,20.0,1.8,100.0,1.0
+Soda au gingembre,1,3.0,17.0,3.0,0.0,100.0,1.0
+Spécialité végétale au lait,1,0.0,0.0,0.0,0.0,0.0,0.0
+xx:rote-bete-saft,1,1.0,40.5,8.0,0.2,0.0,1.0

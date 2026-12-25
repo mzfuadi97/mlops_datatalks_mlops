@@ -1,0 +1,5 @@
+actual_nova_group,energy_kcal_100g_mean,energy_kcal_100g_median,energy_kcal_100g_std,fat_100g_mean,fat_100g_median,fat_100g_std,saturated_fat_100g_mean,saturated_fat_100g_median,saturated_fat_100g_std,carbohydrates_100g_mean,carbohydrates_100g_median,carbohydrates_100g_std,sugars_100g_mean,sugars_100g_median,sugars_100g_std,proteins_100g_mean,proteins_100g_median,proteins_100g_std,fiber_100g_mean,fiber_100g_median,fiber_100g_std,salt_100g_mean,salt_100g_median,salt_100g_std,additives_n_mean,additives_n_median,additives_n_std
+1,155.082,80.0,169.272,6.032,0.8,13.036,1.501,0.2,4.068,15.437,4.9,23.475,4.645,1.5,9.833,8.425,3.4,9.161,2.591,0.13,5.351,0.161,0.023,1.048,0.06,0.0,0.252
+2,499.425,404.0,342.924,45.186,27.3,45.852,12.328,4.95,20.821,23.476,0.0,37.565,21.141,0.0,36.018,0.526,0.0,2.826,0.095,0.0,0.689,3.376,0.0,17.293,0.055,0.0,0.308
+3,256.984,270.0,167.811,16.976,15.0,15.244,7.898,3.2,8.833,11.892,1.8,20.288,4.442,0.6,10.26,13.102,11.0,10.509,1.232,0.0,2.708,1.468,1.0,2.656,0.382,0.0,0.729
+4,247.395,219.0,168.586,12.587,7.8,12.988,5.326,2.6,6.473,24.984,14.0,26.195,14.188,4.0,19.202,8.578,6.1,8.362,0.973,0.0,2.112,1.137,0.71,3.022,2.747,2.0,2.578

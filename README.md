@@ -1,40 +1,44 @@
 # NOVA Group Prediction — Food Processing Classification
 
-Capstone project untuk DataTalks.Club ML Zoomcamp: memprediksi **NOVA group**
-(tingkat pemrosesan makanan) dari profil nutrisi per 100 g, jumlah aditif, dan
-kategori utama produk.
+Capstone project for the DataTalks.Club ML Zoomcamp: predict the **NOVA group**
+(level of food processing) from the nutritional profile per 100 g, additive
+count, and main product category.
 
 - **Dataset:** [Open Food Facts Product Database](https://huggingface.co/datasets/openfoodfacts/product-database)
-- **Data source asli:** [Open Food Facts](https://world.openfoodfacts.org/data) (lisensi database ODbL, konten DbCL)
-- **Model:** Random Forest (hasil tuning) — macro-F1 **0.856** pada test set
-- **Framework serving:** FastAPI, dikemas dengan Docker
+- **Original data source:** [Open Food Facts](https://world.openfoodfacts.org/data) (ODbL database, DbCL contents)
+- **Model:** tuned Random Forest — macro-F1 **0.856**, accuracy **0.878** on the test set
+- **Serving:** FastAPI, containerized with Docker
+- **Live API:** https://nova-group-predictor.onrender.com
+- **Interactive docs:** https://nova-group-predictor.onrender.com/docs
+- **Power BI output:** `reports/nova_powerbi.xlsx` + `reports/descriptive_analysis.md`
 
 ---
 
 ## 1. Problem Description
 
-NOVA adalah sistem klasifikasi yang membagi makanan menjadi 4 grup berdasarkan
-tingkat dan tujuan pemrosesan industri:
+NOVA classifies foods into 4 groups based on the extent and purpose of
+industrial processing:
 
-| Kelas | Label |
+| Class | Label |
 |---|---|
 | 1 | Unprocessed or minimally processed foods |
 | 2 | Processed culinary ingredients |
 | 3 | Processed foods |
 | 4 | Ultra-processed food and drink products |
 
-Banyak produk di pasar tidak mencantumkan klasifikasi NOVA pada labelnya.
-Konsumsi makanan ultra-proses (NOVA 4) dikaitkan dengan peningkatan risiko
-penyakit kronis, sehingga konsumen dan aplikasi pemindai produk membutuhkan cara
-cepat untuk mengidentifikasi tingkat pemrosesan.
+Many products do not state their NOVA class on the label. Regular consumption of
+ultra-processed foods (NOVA 4) is associated with an increased risk of chronic
+disease, so consumers and product-scanning apps need a fast way to estimate the
+processing level.
 
-**Solusi:** model machine learning multiclass yang memprediksi NOVA group dari
-input yang mudah dibaca dari label gizi: energi, lemak, lemak jenuh,
-karbohidrat, gula, protein, serat, garam (per 100 g), jumlah aditif, dan kategori
-produk. Model di-*serve* sebagai REST API sehingga dapat dipakai oleh aplikasi
-konsumen, aplikasi pemindai barcode, atau analis pangan.
+**Solution:** a multiclass machine learning model that predicts the NOVA group
+from nutrition facts that are easy to read on a label: energy, fat, saturated
+fat, carbohydrates, sugars, proteins, fiber, salt (per 100 g), number of
+additives, and the product category. The model is served as a REST API so it can
+be used by consumer apps, barcode scanners, or food analysts.
 
-**Output API:**
+**API output example:**
+
 ```json
 {
   "nova_group": 4,
@@ -47,102 +51,106 @@ konsumen, aplikasi pemindai barcode, atau analis pangan.
 
 ## 2. Data
 
-Dataset mentah berisi ~4,88 juta produk (parquet `food.parquet`, ~7,9 GB).
-Untuk proyek ini dibuat subset terkurasi sebanyak **11.819 produk** dengan
-kompresi gzip, tersimpan di `data/food_sample.parquet` (~0,5 MB) sehingga dapat
-di-commit dan direproduksi dengan cepat.
+The raw dataset contains ~4.88 million products (`food.parquet`, ~7.9 GB). For
+this project a curated subset of **11,819 products** is stored in
+`data/food_sample.parquet` with gzip compression (~0.5 MB), so it can be
+committed and reproduced quickly.
 
-Kriteria kurasi:
-- `nova_group` valid (1–4)
-- Diambil dari 30 row group (row group 200–229) pada parquet sumber
-- Kolom `completeness` dipertahankan sebagai metadata, tidak dipakai sebagai fitur model
+Curation criteria:
+- valid `nova_group` (1–4)
+- read from 30 row groups (row groups 200–229) of the source parquet
+- `completeness` is kept as metadata and is not used as a model feature
 
-Fitur final:
+Final features:
 
-| Kolom | Tipe | Keterangan |
+| Column | Type | Description |
 |---|---|---|
-| `energy_kcal_100g` | float | Energi (kcal/100 g) |
-| `fat_100g` | float | Lemak total (g/100 g) |
-| `saturated_fat_100g` | float | Lemak jenuh (g/100 g) |
-| `carbohydrates_100g` | float | Karbohidrat (g/100 g) |
-| `sugars_100g` | float | Gula (g/100 g) |
-| `proteins_100g` | float | Protein (g/100 g) |
-| `fiber_100g` | float | Serat (g/100 g) |
-| `salt_100g` | float | Garam (g/100 g) |
-| `additives_n` | int | Jumlah aditif |
-| `main_category` | string | Kategori utama produk |
+| `energy_kcal_100g` | float | Energy (kcal/100 g) |
+| `fat_100g` | float | Total fat (g/100 g) |
+| `saturated_fat_100g` | float | Saturated fat (g/100 g) |
+| `carbohydrates_100g` | float | Carbohydrates (g/100 g) |
+| `sugars_100g` | float | Sugars (g/100 g) |
+| `proteins_100g` | float | Proteins (g/100 g) |
+| `fiber_100g` | float | Fiber (g/100 g) |
+| `salt_100g` | float | Salt (g/100 g) |
+| `additives_n` | int | Number of additives |
+| `main_category` | string | Main product category |
 | `nova_group` | int | **Target** (1–4) |
 
-Distribusi target: NOVA 1 = 1.450, NOVA 2 = 328, NOVA 3 = 2.587, NOVA 4 = 7.454
-(dataset tidak seimbang; minoritas NOVA 2).
+Target distribution: NOVA 1 = 1,450, NOVA 2 = 328, NOVA 3 = 2,587, NOVA 4 = 7,454
+(imbalanced dataset; NOVA 2 is the minority class).
 
-### Cara mendapatkan data
+### Re-downloading the data
 
-Dataset sudah tersedia di repo (`data/food_sample.parquet`). Jika ingin
-mengunduh ulang / meregenerasi subset:
+The curated dataset is already included in the repo
+(`data/food_sample.parquet`). To regenerate the subset:
 
 ```bash
 python data/download_data.py
 ```
 
-Script akan membaca row group yang dibutuhkan langsung dari HuggingFace melalui
-HTTP range request (tidak mengunduh file 7,9 GB penuh) lalu menulis
+The script reads only the needed row groups directly from HuggingFace via HTTP
+range requests (it does not download the full 7.9 GB file) and writes
 `data/food_sample.parquet`.
 
 ---
 
-## 3. EDA & Feature Importance (Ringkasan)
+## 3. EDA & Feature Importance (Summary)
 
-Detail lengkap beserta grafik ada di [`notebooks/notebook.ipynb`](notebooks/notebook.ipynb).
+Full analysis with charts is in [`notebooks/notebook.ipynb`](notebooks/notebook.ipynb)
+(executed) and [`reports/descriptive_analysis.md`](reports/descriptive_analysis.md).
 
-- **Missing values:** 0 pada subset terkurasi (nutrisi yang tidak tersedia
-  diisi 0 saat kurasi; duplikasi kode produk 0).
-- **Distribusi target:** tidak seimbang — NOVA 4 dominan (~63%), NOVA 2 paling
-  sedikit (~2,8%).
-- **Profil nutrisi:** NOVA 4 cenderung memiliki energi, gula, lemak jenuh, dan
-  aditif yang lebih tinggi; NOVA 1 lebih tinggi serat dan protein.
-- **Korelasi & Mutual Information:** fitur paling informatif adalah
-  `additives_n` (MI 0,294), `energy_kcal_100g` (0,200), `fat_100g` (0,190),
-  `salt_100g` (0,185), `saturated_fat_100g` (0,157), `proteins_100g` (0,155).
-- **Feature importance model terbaik:** fitur numerik (terutama aditif dan
-  energi/lemak/gula) serta `main_category` (one-hot) memberi kontribusi utama.
+- **Missing values:** 0 in the curated subset (missing nutrients were filled
+  with 0 during curation; duplicate product codes: 0).
+- **Target distribution:** imbalanced — NOVA 4 dominates (~63%), NOVA 2 is the
+  smallest (~2.8%).
+- **Nutritional profile:** NOVA 4 has higher energy, sugars, saturated fat, and
+  additives; NOVA 1 has more fiber and protein. NOVA 2 is dominated by fats/oils
+  and sugars (mean energy 499 kcal, fat 45 g). NOVA 4 averages 2.75 additives
+  with 86% of products containing at least one additive.
+- **Correlation & Mutual Information:** the most informative features are
+  `additives_n` (Pearson r 0.438, MI 0.294), `energy_kcal_100g` (MI 0.200),
+  `fat_100g` (0.190), `salt_100g` (0.185), `saturated_fat_100g` (0.157),
+  `proteins_100g` (0.155). `fiber_100g` is negatively correlated (-0.157).
+- **Feature importance of the best model:** numeric features (especially
+  additives, energy/fat/sugars) plus one-hot `main_category` contribute most.
 
 ---
 
 ## 4. Model Selection & Tuning
 
 Split: 80% train / 20% test (stratified, `random_state=42`).
-Preprocessing: `StandardScaler` untuk fitur numerik + `OneHotEncoder` untuk
-`main_category`. Tuning dengan `RandomizedSearchCV` (3-fold stratified CV,
-metrik macro-F1).
+Preprocessing: `StandardScaler` for numeric features + `OneHotEncoder` for
+`main_category`. Tuning: `RandomizedSearchCV` (3-fold stratified CV,
+`f1_macro` scoring).
 
 | Model | Best CV macro-F1 | Test macro-F1 |
 |---|---|---|
 | Logistic Regression (baseline) | 0.7246 | 0.7279 |
 | XGBoost | 0.8432 | 0.8545 |
-| **Random Forest (terpilih)** | **0.8429** | **0.8558** |
+| **Random Forest (selected)** | **0.8429** | **0.8558** |
 
-Parameter terbaik Random Forest: `n_estimators=400`, `max_depth=20`,
+Best Random Forest parameters: `n_estimators=400`, `max_depth=20`,
 `min_samples_leaf=1`, `class_weight="balanced"`.
 
-Laporan klasifikasi test set:
+Test-set classification report:
 
-| Kelas | Precision | Recall | F1 | Support |
+| Class | Precision | Recall | F1 | Support |
 |---|---|---|---|---|
 | NOVA 1 | 0.793 | 0.900 | 0.843 | 290 |
 | NOVA 2 | 0.933 | 0.848 | 0.889 | 66 |
 | NOVA 3 | 0.786 | 0.752 | 0.769 | 517 |
-| NOVA 4 | 0.926 | 0.919 | 0.922 | 1491 |
-| **Macro avg** | 0.860 | 0.855 | **0.856** | 2364 |
+| NOVA 4 | 0.926 | 0.919 | 0.922 | 1,491 |
+| **Macro avg** | 0.860 | 0.855 | **0.856** | 2,364 |
 | **Accuracy** | | | 0.878 | |
 
-Catatan: NOVA 3 paling sulit dibedakan (F1 0.769) karena mirip NOVA 1/2 secara
-profil nutrisi. Metrik utama adalah macro-F1 agar kelas minoritas tetap
-diperhitungkan. Metrik lengkap tersimpan di `src/metrics.json`.
+Note: NOVA 3 is the hardest class (F1 0.769) because its nutrient profile
+overlaps NOVA 1/2/4. Macro-F1 is the primary metric so minority classes still
+count. Full metrics are stored in `src/metrics.json`.
 
 ---
 
-## 5. Cara Menjalankan Proyek
+## 5. Running the Project
 
 ### 5.1 Environment (virtual environment)
 
@@ -156,13 +164,14 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-### 5.2 Notebook EDA
+### 5.2 Notebook (EDA & model selection)
 
 ```bash
+pip install jupyter   # if not installed yet
 jupyter notebook notebooks/notebook.ipynb
 ```
 
-Atau jalankan ulang headless:
+Or execute headless:
 
 ```bash
 jupyter nbconvert --to notebook --execute notebooks/notebook.ipynb --inplace
@@ -174,23 +183,22 @@ jupyter nbconvert --to notebook --execute notebooks/notebook.ipynb --inplace
 python src/train.py
 ```
 
-Script akan membaca `data/food_sample.parquet`, men-tuning tiga model,
-memilih model terbaik, dan menyimpan pipeline final ke `src/model.bin` serta
-`src/metrics.json`.
+The script reads `data/food_sample.parquet`, tunes the three models, selects the
+best one, and saves the final pipeline to `src/model.bin` and `src/metrics.json`.
 
-### 5.4 Menjalankan API lokal
+### 5.4 Running the API locally
 
 ```bash
 uvicorn src.predict:app --host 127.0.0.1 --port 9696
 ```
 
-Uji dari terminal lain:
+Test from another terminal:
 
 ```bash
 python test_service.py http://127.0.0.1:9696
 ```
 
-Contoh manual dengan curl:
+Manual request with curl:
 
 ```bash
 curl -X POST http://127.0.0.1:9696/predict \
@@ -198,47 +206,79 @@ curl -X POST http://127.0.0.1:9696/predict \
   -d '{"energy_kcal_100g":250,"fat_100g":10,"saturated_fat_100g":4,"carbohydrates_100g":30,"sugars_100g":12,"proteins_100g":7,"fiber_100g":2,"salt_100g":0.8,"additives_n":2,"main_category":"snacks"}'
 ```
 
-Dokumentasi interaktif: `http://127.0.0.1:9696/docs`.
+Interactive docs: `http://127.0.0.1:9696/docs`.
 
 ### 5.5 Docker
 
-Build image:
+Build the image:
 
 ```bash
 docker build -t nova-predictor .
 ```
 
-Run container (container listen di port 7860, dipetakan ke 9696 di host):
+Run the container (it listens on 7860, mapped to 9696 on the host):
 
 ```bash
 docker run -it -p 9696:7860 nova-predictor
 ```
 
-Uji dari host (terminal terpisah):
+Test from the host:
 
 ```bash
 python test_service.py http://127.0.0.1:9696
 ```
 
+The Docker image installs only serving dependencies
+(`requirements-docker.txt`) to keep it small; `requirements.txt` is for local
+training, notebook, and reporting.
+
+### 5.6 Power BI export & descriptive analysis
+
+```bash
+python src/export_powerbi.py
+```
+
+This generates all files in `reports/`:
+- `nova_powerbi.xlsx` — multi-sheet workbook (Predictions, summaries, confusion
+  matrix, class metrics, correlations, error pairs, model info)
+- `predictions_powerbi.csv` — 11,819 row-level predictions with actual/predicted
+  NOVA group, probabilities, confidence, error type, and train/test split
+- summary CSVs (`nova_summary.csv`, `category_summary.csv`, …)
+- `figures/*.png` charts
+- narrative: [`reports/descriptive_analysis.md`](reports/descriptive_analysis.md)
+
+The descriptive report includes the data dictionary, suggested Power BI report
+pages, DAX measures, and interpretation notes (e.g., use
+`dataset_split = "test"` for the honest 87.82% accuracy).
+
 ---
 
-## 6. Struktur Proyek
+## 6. Project Structure
 
 ```text
 .
 ├── data/
-│   ├── download_data.py        # Script kurasi dataset dari HuggingFace
-│   └── food_sample.parquet     # Dataset terkurasi (11.819 baris)
+│   ├── download_data.py          # Curate dataset from HuggingFace
+│   └── food_sample.parquet       # Curated dataset (11,819 rows)
 ├── notebooks/
-│   └── notebook.ipynb          # EDA, feature importance, tuning model (sudah dieksekusi)
+│   └── notebook.ipynb            # EDA, feature importance, model tuning (executed)
 ├── src/
-│   ├── train.py                # Training final model + export model.bin
-│   ├── model.bin               # Pipeline model terlatih (joblib)
-│   ├── metrics.json            # Hasil evaluasi & best params
-│   └── predict.py              # FastAPI service
-├── test_service.py             # Script pengujian API
+│   ├── train.py                  # Final training + model.bin export
+│   ├── model.bin                 # Trained pipeline (joblib)
+│   ├── metrics.json              # Evaluation results & best params
+│   ├── predict.py                # FastAPI service
+│   └── export_powerbi.py         # Power BI exports + descriptive reports
+├── reports/
+│   ├── nova_powerbi.xlsx         # Power BI workbook
+│   ├── predictions_powerbi.csv   # Row-level predictions
+│   ├── *_summary.csv, *.csv      # Descriptive tables
+│   ├── figures/                  # PNG charts
+│   └── descriptive_analysis.md   # Written analysis + Power BI guide
+├── test_service.py               # API test script
 ├── Dockerfile
-├── requirements.txt
+├── render.yaml                   # Render Blueprint (free Docker web service)
+├── requirements.txt              # Full local env (training, notebook, reports)
+├── requirements-docker.txt       # Serving-only deps for the Docker image
 ├── .dockerignore
 ├── .gitignore
 └── README.md
@@ -246,72 +286,56 @@ python test_service.py http://127.0.0.1:9696
 
 ---
 
-## 7. Deployment ke Cloud
+## 7. Cloud Deployment
 
-Aplikasi ini containerized dan siap di-deploy ke **Render** (Web Service →
-Docker) memakai free instance — **gratis dan tidak memerlukan kartu kredit**
-(kuota 750 instance-hours/bulan, 512 MB RAM, sleep setelah 15 menit idle).
-`Dockerfile` memakai `${PORT:-7860}`, sehingga otomatis mengikuti port yang
-diberikan Render.
+The app is containerized and deployed to **Render** as a free Docker web service
+(no credit card required: 750 instance-hours/month, 512 MB RAM, sleeps after
+15 minutes idle). `Dockerfile` uses `${PORT:-7860}`, so it follows the port
+assigned by Render.
 
-**Status: LIVE** — https://nova-group-predictor.onrender.com
+**Live:** https://nova-group-predictor.onrender.com
 
 - `GET /health` → `200 {"status":"ok"}`
-- `POST /predict` → `200` (sudah diuji dengan `test_service.py`)
-- Dokumen Swagger: https://nova-group-predictor.onrender.com/docs
+- `POST /predict` → `200` (verified with `python test_service.py https://nova-group-predictor.onrender.com`)
+- Swagger docs: https://nova-group-predictor.onrender.com/docs
 
-> Free instance tidur setelah 15 menit tanpa traffic; request pertama bisa
-> memakan ~1 menit untuk bangun. Request/response memakai `render.yaml` di root.
+### 7.1 Deploy to Render
 
-### 7.1 Deploy ke Render
-
-1. Push proyek ke GitHub (repo bisa public):
+1. Push the project to GitHub:
    ```bash
    git remote add origin https://github.com/<username>/nova-group-predictor.git
    git push -u origin main
    ```
-2. Buka [dashboard.render.com](https://dashboard.render.com) → **New → Web Service**
-   → hubungkan repo GitHub tersebut (jika belum ada, sign up dengan akun GitHub;
-   tidak perlu kartu kredit).
-3. Isi konfigurasi:
-   - **Runtime / Language:** Docker (otomatis terdeteksi dari `Dockerfile`)
+2. Open [dashboard.render.com](https://dashboard.render.com) → **New → Web Service**
+   → connect the GitHub repository (sign up with GitHub; no card needed).
+3. Configuration:
+   - **Runtime / Language:** Docker (detected from `Dockerfile`)
    - **Instance Type:** Free
-   - **Region:** pilih terdekat (mis. Singapore)
-4. Klik **Deploy Web Service**. Render akan build image dan menjalankan
+   - **Region:** closest (e.g., Singapore)
+4. Click **Deploy Web Service**. Render builds the image and runs
    `uvicorn src.predict:app --host 0.0.0.0 --port $PORT`.
-5. Setelah status *Live*, uji dari lokal:
+5. Once status is *Live*, test from your machine:
    ```bash
-   python test_service.py https://<nama-service>.onrender.com
+   python test_service.py https://<service-name>.onrender.com
    ```
-   Request pertama setelah idle bisa memakan ~1 menit untuk wake-up.
-6. Dokumentasi interaktif tersedia di `https://<nama-service>.onrender.com/docs`.
+   The first request after idle may take ~1 minute to wake up.
+6. Interactive docs: `https://<service-name>.onrender.com/docs`.
 
-> Catatan: **Hugging Face Spaces** kini mewajibkan paket PRO untuk membuat
-> Docker/Gradio Space (free account hanya bisa Static Space), sehingga tidak
-> dipakai lagi untuk proyek ini.
+`render.yaml` in the repo can be used for Blueprint deployments with the same
+settings.
 
-### 7.2 Alternatif lain
-
-- **SnapDeploy / Back4app Containers** — free tier tanpa kartu, tetapi batas
-  image/RAM kecil (256 MB) sehingga perlu image yang jauh lebih ringan.
-- **Railway** — free plan tanpa kartu ($5 kredit/bulan), service tidur saat idle.
-- **Koyeb / Fly.io / Google Cloud Run** — butuh kartu kredit / billing account.
-
-Contoh uji via curl ke URL cloud:
-
-```bash
-curl -X POST https://<url-service>/predict \
-  -H "Content-Type: application/json" \
-  -d '{"energy_kcal_100g":250,"fat_100g":10,"saturated_fat_100g":4,"carbohydrates_100g":30,"sugars_100g":12,"proteins_100g":7,"fiber_100g":2,"salt_100g":0.8,"additives_n":2,"main_category":"snacks"}'
-```
+> Note: **Hugging Face Spaces** now requires the PRO plan to create Docker or
+> Gradio Spaces (free accounts only get Static Spaces), so it is no longer used
+> for this project. **Koyeb / Fly.io / Google Cloud Run** require a credit card
+> or billing account.
 
 ---
 
-## 8. Lisensi Data & Atribusi
+## 8. Data License & Attribution
 
 - Database: **Open Database License (ODbL) 1.0**
-- Isi database: **Database Contents License (DbCL) 1.0**
-- Gambar produk: CC-BY-SA
+- Database contents: **Database Contents License (DbCL) 1.0**
+- Product images: CC-BY-SA
 
-Atribusi: *Contains data from Open Food Facts, available under the Open
+Attribution: *Contains data from Open Food Facts, available under the Open
 Database License (ODbL).*

@@ -1,0 +1,10 @@
+feature,pearson_corr_with_nova
+energy_kcal_100g,0.0887
+fat_100g,0.0194
+saturated_fat_100g,0.0806
+carbohydrates_100g,0.1478
+sugars_100g,0.1785
+proteins_100g,-0.0007
+fiber_100g,-0.1569
+salt_100g,0.0426
+additives_n,0.4379
