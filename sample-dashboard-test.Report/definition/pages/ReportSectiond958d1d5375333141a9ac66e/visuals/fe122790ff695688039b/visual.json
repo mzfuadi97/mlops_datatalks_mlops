@@ -1,0 +1,146 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "fe122790ff695688039b",
+  "position": {
+    "x": 516,
+    "y": 512,
+    "z": 1000,
+    "height": 260,
+    "width": 720,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "lineClusteredColumnComboChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "predictions_powerbi"
+                    }
+                  },
+                  "Property": "additives_n"
+                }
+              },
+              "queryRef": "predictions_powerbi.additives_n",
+              "nativeQueryRef": "additives_n",
+              "active": true
+            }
+          ]
+        },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "predictions_powerbi"
+                    }
+                  },
+                  "Property": "actual_label"
+                }
+              },
+              "queryRef": "predictions_powerbi.actual_label",
+              "nativeQueryRef": "actual_label",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "predictions_powerbi"
+                        }
+                      },
+                      "Property": "product_code"
+                    }
+                  },
+                  "Function": 2
+                }
+              },
+              "queryRef": "Count(predictions_powerbi.product_code)",
+              "nativeQueryRef": "Count of product_code",
+              "active": true
+            }
+          ]
+        },
+        "Y2": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "predictions_powerbi"
+                        }
+                      },
+                      "Property": "sugars_100g"
+                    }
+                  },
+                  "Function": 1
+                }
+              },
+              "queryRef": "Average(predictions_powerbi.sugars_100g)",
+              "nativeQueryRef": "Average of sugars_100g",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "objects": {},
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Product count and average sugars 100g by additives n'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "14D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#252423'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

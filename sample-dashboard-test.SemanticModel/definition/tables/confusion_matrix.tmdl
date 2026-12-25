@@ -1,0 +1,59 @@
+table confusion_matrix
+	lineageTag: 7643571d-2247-45b1-9c99-c2253d4575a6
+
+	column actual
+		dataType: string
+		lineageTag: a1fdec8a-c75d-432f-8a4e-7de5c6c81900
+		summarizeBy: none
+		sourceColumn: actual
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'NOVA 1'
+		dataType: int64
+		formatString: 0
+		lineageTag: 2175f4fd-bda3-407e-8714-d253423cd68b
+		summarizeBy: sum
+		sourceColumn: NOVA 1
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'NOVA 2'
+		dataType: int64
+		formatString: 0
+		lineageTag: 435371c7-bcf0-4657-92d8-7739d7c73f3a
+		summarizeBy: sum
+		sourceColumn: NOVA 2
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'NOVA 3'
+		dataType: int64
+		formatString: 0
+		lineageTag: 63c75dd3-c0c3-4be6-a3b4-6aff0d130df0
+		summarizeBy: sum
+		sourceColumn: NOVA 3
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'NOVA 4'
+		dataType: int64
+		formatString: 0
+		lineageTag: 5b59f67a-0e23-4c1c-9a2d-44347ad72fd0
+		summarizeBy: sum
+		sourceColumn: NOVA 4
+
+		annotation SummarizationSetBy = Automatic
+
+	partition confusion_matrix = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("D:\PROJEK\ML-DATATALKS-CAPSTONE\reports\confusion_matrix.csv"),[Delimiter=",", Columns=5, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"actual", type text}, {"NOVA 1", Int64.Type}, {"NOVA 2", Int64.Type}, {"NOVA 3", Int64.Type}, {"NOVA 4", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

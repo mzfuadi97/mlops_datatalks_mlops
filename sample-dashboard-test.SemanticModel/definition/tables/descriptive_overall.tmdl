@@ -1,0 +1,95 @@
+table descriptive_overall
+	lineageTag: 93e45a08-0014-486e-bc73-202cb34aec9b
+
+	column feature
+		dataType: string
+		lineageTag: 44fd2727-cac4-49f7-9954-6967d5543be1
+		summarizeBy: none
+		sourceColumn: feature
+
+		annotation SummarizationSetBy = Automatic
+
+	column count
+		dataType: int64
+		formatString: 0
+		lineageTag: 9ac03713-5db6-45f1-8e87-9684fc86f82e
+		summarizeBy: sum
+		sourceColumn: count
+
+		annotation SummarizationSetBy = Automatic
+
+	column mean
+		dataType: int64
+		formatString: 0
+		lineageTag: 6c05187c-5bc5-4808-b7e3-e60a19807f8d
+		summarizeBy: sum
+		sourceColumn: mean
+
+		annotation SummarizationSetBy = Automatic
+
+	column std
+		dataType: int64
+		formatString: 0
+		lineageTag: 28e1e124-fa9f-4f3c-b6ce-431e7e1cb92e
+		summarizeBy: sum
+		sourceColumn: std
+
+		annotation SummarizationSetBy = Automatic
+
+	column min
+		dataType: int64
+		formatString: 0
+		lineageTag: aa556770-612e-4479-8ea6-23cea1200f05
+		summarizeBy: sum
+		sourceColumn: min
+
+		annotation SummarizationSetBy = Automatic
+
+	column q25
+		dataType: int64
+		formatString: 0
+		lineageTag: 5589da48-eacb-435f-8836-a51ff821f2bd
+		summarizeBy: sum
+		sourceColumn: q25
+
+		annotation SummarizationSetBy = Automatic
+
+	column median
+		dataType: int64
+		formatString: 0
+		lineageTag: 11026cfe-d0c2-4947-b03e-bf23c384401a
+		summarizeBy: sum
+		sourceColumn: median
+
+		annotation SummarizationSetBy = Automatic
+
+	column q75
+		dataType: int64
+		formatString: 0
+		lineageTag: 8233733c-03ab-412b-a6cb-f81972ecb7ed
+		summarizeBy: sum
+		sourceColumn: q75
+
+		annotation SummarizationSetBy = Automatic
+
+	column max
+		dataType: int64
+		formatString: 0
+		lineageTag: 38037d6a-287b-4497-9349-56120b466665
+		summarizeBy: sum
+		sourceColumn: max
+
+		annotation SummarizationSetBy = Automatic
+
+	partition descriptive_overall = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("D:\PROJEK\ML-DATATALKS-CAPSTONE\reports\descriptive_overall.csv"),[Delimiter=",", Columns=9, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"feature", type text}, {"count", Int64.Type}, {"mean", Int64.Type}, {"std", Int64.Type}, {"min", Int64.Type}, {"q25", Int64.Type}, {"median", Int64.Type}, {"q75", Int64.Type}, {"max", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

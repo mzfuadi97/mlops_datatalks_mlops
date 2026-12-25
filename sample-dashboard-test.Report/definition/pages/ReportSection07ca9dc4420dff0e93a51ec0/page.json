@@ -1,0 +1,15 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "ReportSection07ca9dc4420dff0e93a51ec0",
+  "displayName": "Executive Overview",
+  "displayOption": "FitToPage",
+  "height": 1080,
+  "width": 1920,
+  "visualInteractions": [
+    {
+      "source": "c1864fd4375807d17875",
+      "target": "c3265f5c137e061fe61d",
+      "type": "NoFilter"
+    }
+  ]
+}

@@ -1,0 +1,183 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "8756cbddf1016acd6b2a",
+  "position": {
+    "x": 616,
+    "y": 292,
+    "z": 1000,
+    "height": 384,
+    "width": 1272,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "clusteredColumnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "nova_summary"
+                    }
+                  },
+                  "Property": "nova_group"
+                }
+              },
+              "queryRef": "nova_summary.nova_group",
+              "nativeQueryRef": "nova_group",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "nova_summary"
+                        }
+                      },
+                      "Property": "mean_additives_n"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(nova_summary.mean_additives_n)",
+              "nativeQueryRef": "Sum of mean_additives_n",
+              "active": true
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "nova_summary"
+                        }
+                      },
+                      "Property": "mean_energy_kcal"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(nova_summary.mean_energy_kcal)",
+              "nativeQueryRef": "Sum of mean_energy_kcal",
+              "active": true
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "nova_summary"
+                        }
+                      },
+                      "Property": "mean_sugars_g"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(nova_summary.mean_sugars_g)",
+              "nativeQueryRef": "Sum of mean_sugars_g",
+              "active": true
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "nova_summary"
+                        }
+                      },
+                      "Property": "mean_fiber_g"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(nova_summary.mean_fiber_g)",
+              "nativeQueryRef": "Sum of mean_fiber_g",
+              "active": true
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "nova_summary"
+                        }
+                      },
+                      "Property": "mean_salt_g"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(nova_summary.mean_salt_g)",
+              "nativeQueryRef": "Sum of mean_salt_g",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "objects": {},
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'mean additives n by nova group'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "14D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#252423'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

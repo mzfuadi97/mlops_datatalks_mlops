@@ -1,0 +1,42 @@
+table error_pairs
+	lineageTag: 8716b13f-c060-40f3-a155-da5cc617f43e
+
+	column actual_nova_group
+		dataType: int64
+		formatString: 0
+		lineageTag: 377d17c3-d350-469f-98c8-2d395fd75a68
+		summarizeBy: sum
+		sourceColumn: actual_nova_group
+
+		annotation SummarizationSetBy = Automatic
+
+	column predicted_nova_group
+		dataType: int64
+		formatString: 0
+		lineageTag: 97eee43e-d866-431d-89c9-04d21fd362a9
+		summarizeBy: sum
+		sourceColumn: predicted_nova_group
+
+		annotation SummarizationSetBy = Automatic
+
+	column products
+		dataType: int64
+		formatString: 0
+		lineageTag: 0a62b306-990d-4775-977d-bb630d6db18e
+		summarizeBy: sum
+		sourceColumn: products
+
+		annotation SummarizationSetBy = Automatic
+
+	partition error_pairs = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("D:\PROJEK\ML-DATATALKS-CAPSTONE\reports\error_pairs.csv"),[Delimiter=",", Columns=3, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"actual_nova_group", Int64.Type}, {"predicted_nova_group", Int64.Type}, {"products", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

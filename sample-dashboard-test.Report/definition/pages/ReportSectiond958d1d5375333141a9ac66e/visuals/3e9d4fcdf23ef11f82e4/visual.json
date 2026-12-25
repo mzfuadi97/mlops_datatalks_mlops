@@ -1,0 +1,122 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "3e9d4fcdf23ef11f82e4",
+  "position": {
+    "x": 32,
+    "y": 512,
+    "z": 1000,
+    "height": 260,
+    "width": 460,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "columnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "predictions_powerbi"
+                    }
+                  },
+                  "Property": "additives_n"
+                }
+              },
+              "queryRef": "predictions_powerbi.additives_n",
+              "nativeQueryRef": "additives_n",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "predictions_powerbi"
+                        }
+                      },
+                      "Property": "product_code"
+                    }
+                  },
+                  "Function": 2
+                }
+              },
+              "queryRef": "Count(predictions_powerbi.product_code)",
+              "nativeQueryRef": "Count of product_code",
+              "active": true
+            }
+          ]
+        },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "predictions_powerbi"
+                    }
+                  },
+                  "Property": "actual_label"
+                }
+              },
+              "queryRef": "predictions_powerbi.actual_label",
+              "nativeQueryRef": "actual_label",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "objects": {},
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'product code by additives n'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "14D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#252423'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

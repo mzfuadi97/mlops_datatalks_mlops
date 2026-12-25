@@ -1,0 +1,167 @@
+table nova_summary
+	lineageTag: da021fe4-901a-45f8-a1eb-42e58bedf2d3
+
+	column nova_group
+		dataType: int64
+		formatString: 0
+		lineageTag: de4d1fa5-800c-45d4-930e-080ed58d9f70
+		summarizeBy: none
+		sourceColumn: nova_group
+
+		annotation SummarizationSetBy = Automatic
+
+	column label
+		dataType: string
+		lineageTag: cd8e093c-b6b2-4ebe-90f8-fd0dfd2a4db6
+		summarizeBy: none
+		sourceColumn: label
+
+		annotation SummarizationSetBy = Automatic
+
+	column products
+		dataType: int64
+		formatString: 0
+		lineageTag: 56dcaf58-a4fd-44f5-a5a9-8ca64561e058
+		summarizeBy: none
+		sourceColumn: products
+
+		annotation SummarizationSetBy = Automatic
+
+	column share_pct
+		dataType: int64
+		formatString: 0
+		lineageTag: 5711b38f-96a7-48f0-af3b-5aad9cff1075
+		summarizeBy: none
+		sourceColumn: share_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column mean_energy_kcal
+		dataType: int64
+		formatString: 0
+		lineageTag: 4cc9c3c9-4a45-42ca-b98b-9cdec15aee89
+		summarizeBy: none
+		sourceColumn: mean_energy_kcal
+
+		annotation SummarizationSetBy = Automatic
+
+	column mean_fat_g
+		dataType: int64
+		formatString: 0
+		lineageTag: 7641077c-756e-4235-9e74-1e90611db552
+		summarizeBy: none
+		sourceColumn: mean_fat_g
+
+		annotation SummarizationSetBy = Automatic
+
+	column mean_saturated_fat_g
+		dataType: int64
+		formatString: 0
+		lineageTag: 3692b8d4-97b8-4123-b9c6-debb49d5707a
+		summarizeBy: none
+		sourceColumn: mean_saturated_fat_g
+
+		annotation SummarizationSetBy = Automatic
+
+	column mean_carbohydrates_g
+		dataType: int64
+		formatString: 0
+		lineageTag: 7efb6f56-a903-413e-a222-6df14516af75
+		summarizeBy: none
+		sourceColumn: mean_carbohydrates_g
+
+		annotation SummarizationSetBy = Automatic
+
+	column mean_sugars_g
+		dataType: int64
+		formatString: 0
+		lineageTag: ca51f4f4-2f5c-4ee4-85da-618f09250e57
+		summarizeBy: none
+		sourceColumn: mean_sugars_g
+
+		annotation SummarizationSetBy = Automatic
+
+	column mean_proteins_g
+		dataType: int64
+		formatString: 0
+		lineageTag: 79e4763a-6bd0-40e1-801d-e44a0f49be5e
+		summarizeBy: none
+		sourceColumn: mean_proteins_g
+
+		annotation SummarizationSetBy = Automatic
+
+	column mean_fiber_g
+		dataType: int64
+		formatString: 0
+		lineageTag: 4e8689f5-1800-495b-8eb6-9038c76997cf
+		summarizeBy: none
+		sourceColumn: mean_fiber_g
+
+		annotation SummarizationSetBy = Automatic
+
+	column mean_salt_g
+		dataType: int64
+		formatString: 0
+		lineageTag: 27422c59-6b1a-4db3-9081-ba1f85488654
+		summarizeBy: none
+		sourceColumn: mean_salt_g
+
+		annotation SummarizationSetBy = Automatic
+
+	column mean_additives_n
+		dataType: int64
+		formatString: 0
+		lineageTag: 5b33799e-c66a-4097-8b0c-db7e2fb767bd
+		summarizeBy: none
+		sourceColumn: mean_additives_n
+
+		annotation SummarizationSetBy = Automatic
+
+	column median_additives_n
+		dataType: int64
+		formatString: 0
+		lineageTag: 42fe12ff-3327-405a-8188-5514980e8a91
+		summarizeBy: none
+		sourceColumn: median_additives_n
+
+		annotation SummarizationSetBy = Automatic
+
+	column pct_with_additives
+		dataType: int64
+		formatString: 0
+		lineageTag: 9846fd48-6f98-47f8-96c8-6e9dbb9288f7
+		summarizeBy: none
+		sourceColumn: pct_with_additives
+
+		annotation SummarizationSetBy = Automatic
+
+	column test_accuracy
+		dataType: int64
+		formatString: 0
+		lineageTag: 8622f888-ea49-448d-a944-e6f099bec703
+		summarizeBy: none
+		sourceColumn: test_accuracy
+
+		annotation SummarizationSetBy = Automatic
+
+	column mean_confidence
+		dataType: int64
+		formatString: 0
+		lineageTag: f48b9d72-b61f-48a6-82ef-ef2919b4ca32
+		summarizeBy: none
+		sourceColumn: mean_confidence
+
+		annotation SummarizationSetBy = Automatic
+
+	partition nova_summary = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("D:\PROJEK\ML-DATATALKS-CAPSTONE\reports\nova_summary.csv"),[Delimiter=",", Columns=17, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"nova_group", Int64.Type}, {"label", type text}, {"products", Int64.Type}, {"share_pct", Int64.Type}, {"mean_energy_kcal", Int64.Type}, {"mean_fat_g", Int64.Type}, {"mean_saturated_fat_g", Int64.Type}, {"mean_carbohydrates_g", Int64.Type}, {"mean_sugars_g", Int64.Type}, {"mean_proteins_g", Int64.Type}, {"mean_fiber_g", Int64.Type}, {"mean_salt_g", Int64.Type}, {"mean_additives_n", Int64.Type}, {"median_additives_n", Int64.Type}, {"pct_with_additives", Int64.Type}, {"test_accuracy", Int64.Type}, {"mean_confidence", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

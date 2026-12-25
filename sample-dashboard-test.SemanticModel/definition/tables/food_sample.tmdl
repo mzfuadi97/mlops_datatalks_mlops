@@ -1,0 +1,146 @@
+table food_sample
+	lineageTag: 5e71d80f-3eb4-4d1b-bdbc-2a57fc7f4e47
+
+	column code
+		dataType: string
+		lineageTag: a0924792-18ab-4cf5-b0c1-a67d88ace896
+		summarizeBy: none
+		sourceColumn: code
+
+		annotation SummarizationSetBy = Automatic
+
+	column nova_group
+		dataType: int64
+		formatString: 0
+		lineageTag: 09b0c4fb-2314-4102-a7dd-2b35241d8c26
+		summarizeBy: sum
+		sourceColumn: nova_group
+
+		annotation SummarizationSetBy = Automatic
+
+	column additives_n
+		dataType: int64
+		formatString: 0
+		lineageTag: 076d8317-aa41-4ac3-a7ab-9d771e82ce17
+		summarizeBy: sum
+		sourceColumn: additives_n
+
+		annotation SummarizationSetBy = Automatic
+
+	column completeness
+		dataType: double
+		lineageTag: d8bd4413-3268-469b-984d-cb4845f4e5ac
+		summarizeBy: sum
+		sourceColumn: completeness
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column energy_kcal_100g
+		dataType: double
+		lineageTag: 3c7b1534-7fdd-43ec-a1fa-4506be84f9e1
+		summarizeBy: sum
+		sourceColumn: energy_kcal_100g
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column fat_100g
+		dataType: double
+		lineageTag: 94b9d17c-c534-412b-b5e8-936081224133
+		summarizeBy: sum
+		sourceColumn: fat_100g
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column saturated_fat_100g
+		dataType: double
+		lineageTag: 5a51be96-7715-4a69-b270-0ba127e2bcd0
+		summarizeBy: sum
+		sourceColumn: saturated_fat_100g
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column carbohydrates_100g
+		dataType: double
+		lineageTag: b0c24b9c-dec0-4caa-b32e-28b96fcf1c4d
+		summarizeBy: sum
+		sourceColumn: carbohydrates_100g
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column sugars_100g
+		dataType: double
+		lineageTag: b6323169-1256-429d-b097-8bb25bb7352f
+		summarizeBy: sum
+		sourceColumn: sugars_100g
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column proteins_100g
+		dataType: double
+		lineageTag: 42ce76fb-881e-48e6-8fce-84412a2ca8e0
+		summarizeBy: sum
+		sourceColumn: proteins_100g
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column fiber_100g
+		dataType: double
+		lineageTag: 05ad0592-cd44-448f-b150-94a6a355205f
+		summarizeBy: sum
+		sourceColumn: fiber_100g
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column salt_100g
+		dataType: double
+		lineageTag: 00caa430-1e7e-4f1b-8d57-607e1675bdc8
+		summarizeBy: sum
+		sourceColumn: salt_100g
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column main_category
+		dataType: string
+		lineageTag: cf63f5fb-d29c-4394-9a6a-efee023c16d8
+		summarizeBy: none
+		sourceColumn: main_category
+
+		annotation SummarizationSetBy = Automatic
+
+	column __index_level_0__
+		dataType: int64
+		formatString: 0
+		lineageTag: ee4dc4b5-e0fe-4966-a5ca-dfa0a16e5f7c
+		summarizeBy: sum
+		sourceColumn: __index_level_0__
+
+		annotation SummarizationSetBy = Automatic
+
+	partition food_sample = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents("D:\PROJEK\ML-DATATALKS-CAPSTONE\data\food_sample.parquet"), [Compression=null, LegacyColumnNameEncoding=false, MaxDepth=null])
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+

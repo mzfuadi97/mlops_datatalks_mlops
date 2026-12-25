@@ -1,0 +1,29 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-ID
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["food_sample","predictions_powerbi","category_summary","class_metrics_test","confusion_matrix","correlations","descriptive_by_nova_group","descriptive_overall","error_pairs","model_info","nova_summary"]
+
+annotation PBI_ProTooling = ["MCP-PBIModeling","DevMode"]
+
+ref table food_sample
+ref table predictions_powerbi
+ref table category_summary
+ref table class_metrics_test
+ref table confusion_matrix
+ref table correlations
+ref table descriptive_by_nova_group
+ref table descriptive_overall
+ref table error_pairs
+ref table model_info
+ref table nova_summary
+
+ref cultureInfo en-US
+

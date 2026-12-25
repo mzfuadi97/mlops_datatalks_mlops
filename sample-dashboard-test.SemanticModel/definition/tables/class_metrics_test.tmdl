@@ -1,0 +1,59 @@
+table class_metrics_test
+	lineageTag: e818e3c5-a8d6-494d-9e6e-2e1796f76cfa
+
+	column class
+		dataType: string
+		lineageTag: f8cc7e03-b0ad-4e35-8103-292fdda8e67c
+		summarizeBy: none
+		sourceColumn: class
+
+		annotation SummarizationSetBy = Automatic
+
+	column precision
+		dataType: int64
+		formatString: 0
+		lineageTag: 839d0ef8-9036-4cbf-a4b6-94cb80af1207
+		summarizeBy: sum
+		sourceColumn: precision
+
+		annotation SummarizationSetBy = Automatic
+
+	column recall
+		dataType: int64
+		formatString: 0
+		lineageTag: 1f5a2051-3b04-496d-8a09-332e4a726a0a
+		summarizeBy: sum
+		sourceColumn: recall
+
+		annotation SummarizationSetBy = Automatic
+
+	column f1-score
+		dataType: int64
+		formatString: 0
+		lineageTag: 65bc288b-f417-405e-a882-80d4e332d6aa
+		summarizeBy: sum
+		sourceColumn: f1-score
+
+		annotation SummarizationSetBy = Automatic
+
+	column support
+		dataType: int64
+		formatString: 0
+		lineageTag: 7c89f692-5295-4f02-984b-4d9706a427a0
+		summarizeBy: sum
+		sourceColumn: support
+
+		annotation SummarizationSetBy = Automatic
+
+	partition class_metrics_test = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("D:\PROJEK\ML-DATATALKS-CAPSTONE\reports\class_metrics_test.csv"),[Delimiter=",", Columns=5, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"class", type text}, {"precision", Int64.Type}, {"recall", Int64.Type}, {"f1-score", Int64.Type}, {"support", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

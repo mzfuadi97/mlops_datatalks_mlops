@@ -1,0 +1,26 @@
+relationship e2150b42-b7c3-dac2-f03b-fe404ee92e79
+	fromColumn: predictions_powerbi.actual_nova_group
+	toColumn: nova_summary.nova_group
+
+relationship food_sample_nova_summary_nova_group
+	fromColumn: food_sample.nova_group
+	toColumn: nova_summary.nova_group
+
+relationship predictions_powerbi_predicted_nova_group_nova_summary
+	isActive: false
+	fromColumn: predictions_powerbi.predicted_nova_group
+	toColumn: nova_summary.nova_group
+
+relationship descriptive_by_nova_group_nova_summary_nova_group
+	fromColumn: descriptive_by_nova_group.actual_nova_group
+	toColumn: nova_summary.nova_group
+
+relationship error_pairs_actual_nova_group_nova_summary
+	fromColumn: error_pairs.actual_nova_group
+	toColumn: nova_summary.nova_group
+
+relationship error_pairs_predicted_nova_group_nova_summary
+	isActive: false
+	fromColumn: error_pairs.predicted_nova_group
+	toColumn: nova_summary.nova_group
+

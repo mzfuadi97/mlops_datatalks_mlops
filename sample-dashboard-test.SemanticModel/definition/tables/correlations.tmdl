@@ -1,0 +1,32 @@
+table correlations
+	lineageTag: f3669d14-3e7a-4e87-adf1-28ef6ab5aa39
+
+	column feature
+		dataType: string
+		lineageTag: 36aa9129-2430-46ee-8ce7-805b416345e7
+		summarizeBy: none
+		sourceColumn: feature
+
+		annotation SummarizationSetBy = Automatic
+
+	column pearson_corr_with_nova
+		dataType: int64
+		formatString: 0
+		lineageTag: 7ef3920e-1015-45d2-84aa-b930ef1487b6
+		summarizeBy: sum
+		sourceColumn: pearson_corr_with_nova
+
+		annotation SummarizationSetBy = Automatic
+
+	partition correlations = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("D:\PROJEK\ML-DATATALKS-CAPSTONE\reports\correlations.csv"),[Delimiter=",", Columns=2, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"feature", type text}, {"pearson_corr_with_nova", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

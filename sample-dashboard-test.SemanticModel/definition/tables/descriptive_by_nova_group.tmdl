@@ -1,0 +1,267 @@
+table descriptive_by_nova_group
+	lineageTag: 0e235cc0-cb92-48a0-aae1-91c56b1dcb97
+
+	column actual_nova_group
+		dataType: int64
+		formatString: 0
+		lineageTag: 7ed030ff-3324-4be6-841f-ee49c2fa13ac
+		summarizeBy: sum
+		sourceColumn: actual_nova_group
+
+		annotation SummarizationSetBy = Automatic
+
+	column energy_kcal_100g_mean
+		dataType: int64
+		formatString: 0
+		lineageTag: ede11614-1c9d-468c-9f88-0330714a3279
+		summarizeBy: sum
+		sourceColumn: energy_kcal_100g_mean
+
+		annotation SummarizationSetBy = Automatic
+
+	column energy_kcal_100g_median
+		dataType: int64
+		formatString: 0
+		lineageTag: 061232d8-a002-49e6-bdd1-243bb4db4445
+		summarizeBy: sum
+		sourceColumn: energy_kcal_100g_median
+
+		annotation SummarizationSetBy = Automatic
+
+	column energy_kcal_100g_std
+		dataType: int64
+		formatString: 0
+		lineageTag: eb457b13-d38c-4d00-a669-6661a24e83d9
+		summarizeBy: sum
+		sourceColumn: energy_kcal_100g_std
+
+		annotation SummarizationSetBy = Automatic
+
+	column fat_100g_mean
+		dataType: int64
+		formatString: 0
+		lineageTag: 396a9a58-4b87-41f8-9612-ac4f11982950
+		summarizeBy: sum
+		sourceColumn: fat_100g_mean
+
+		annotation SummarizationSetBy = Automatic
+
+	column fat_100g_median
+		dataType: int64
+		formatString: 0
+		lineageTag: 98c604dc-d661-4b02-9f1f-fb5e0a396fa4
+		summarizeBy: sum
+		sourceColumn: fat_100g_median
+
+		annotation SummarizationSetBy = Automatic
+
+	column fat_100g_std
+		dataType: int64
+		formatString: 0
+		lineageTag: 8499bd34-132b-4c2c-8787-7323cf83b207
+		summarizeBy: sum
+		sourceColumn: fat_100g_std
+
+		annotation SummarizationSetBy = Automatic
+
+	column saturated_fat_100g_mean
+		dataType: int64
+		formatString: 0
+		lineageTag: bd81e637-6b30-4b88-9578-0c76546f382d
+		summarizeBy: sum
+		sourceColumn: saturated_fat_100g_mean
+
+		annotation SummarizationSetBy = Automatic
+
+	column saturated_fat_100g_median
+		dataType: int64
+		formatString: 0
+		lineageTag: 48f38251-11d2-459b-b53e-e4ad30af79ca
+		summarizeBy: sum
+		sourceColumn: saturated_fat_100g_median
+
+		annotation SummarizationSetBy = Automatic
+
+	column saturated_fat_100g_std
+		dataType: int64
+		formatString: 0
+		lineageTag: 60e569a1-6bf2-490e-b4a1-966a0c9b4c0a
+		summarizeBy: sum
+		sourceColumn: saturated_fat_100g_std
+
+		annotation SummarizationSetBy = Automatic
+
+	column carbohydrates_100g_mean
+		dataType: int64
+		formatString: 0
+		lineageTag: ba869c19-72b8-45c8-8881-930610749b17
+		summarizeBy: sum
+		sourceColumn: carbohydrates_100g_mean
+
+		annotation SummarizationSetBy = Automatic
+
+	column carbohydrates_100g_median
+		dataType: int64
+		formatString: 0
+		lineageTag: c293499f-9c9a-47bb-b7a7-c7aacf339f19
+		summarizeBy: sum
+		sourceColumn: carbohydrates_100g_median
+
+		annotation SummarizationSetBy = Automatic
+
+	column carbohydrates_100g_std
+		dataType: int64
+		formatString: 0
+		lineageTag: cbe98aae-5798-42bc-a183-81b726562402
+		summarizeBy: sum
+		sourceColumn: carbohydrates_100g_std
+
+		annotation SummarizationSetBy = Automatic
+
+	column sugars_100g_mean
+		dataType: int64
+		formatString: 0
+		lineageTag: 7d083842-67a7-491b-9bb6-bb724d5b530b
+		summarizeBy: sum
+		sourceColumn: sugars_100g_mean
+
+		annotation SummarizationSetBy = Automatic
+
+	column sugars_100g_median
+		dataType: int64
+		formatString: 0
+		lineageTag: 094fa80d-ab52-41fa-8121-da18cd16777d
+		summarizeBy: sum
+		sourceColumn: sugars_100g_median
+
+		annotation SummarizationSetBy = Automatic
+
+	column sugars_100g_std
+		dataType: int64
+		formatString: 0
+		lineageTag: 5c092a4b-adb2-4391-bc86-2c722b44ba16
+		summarizeBy: sum
+		sourceColumn: sugars_100g_std
+
+		annotation SummarizationSetBy = Automatic
+
+	column proteins_100g_mean
+		dataType: int64
+		formatString: 0
+		lineageTag: faa806b1-315b-40dd-b3d4-fff81bc75593
+		summarizeBy: sum
+		sourceColumn: proteins_100g_mean
+
+		annotation SummarizationSetBy = Automatic
+
+	column proteins_100g_median
+		dataType: int64
+		formatString: 0
+		lineageTag: 0ebc9818-c4f5-4d8a-b0d2-ebb31b8ce70b
+		summarizeBy: sum
+		sourceColumn: proteins_100g_median
+
+		annotation SummarizationSetBy = Automatic
+
+	column proteins_100g_std
+		dataType: int64
+		formatString: 0
+		lineageTag: fda23a25-8da4-4609-a290-439c9890c264
+		summarizeBy: sum
+		sourceColumn: proteins_100g_std
+
+		annotation SummarizationSetBy = Automatic
+
+	column fiber_100g_mean
+		dataType: int64
+		formatString: 0
+		lineageTag: e887910a-d50d-4685-b18d-545e31bf9bf7
+		summarizeBy: sum
+		sourceColumn: fiber_100g_mean
+
+		annotation SummarizationSetBy = Automatic
+
+	column fiber_100g_median
+		dataType: int64
+		formatString: 0
+		lineageTag: c00450ad-5819-48c6-8607-0a8b003e5faf
+		summarizeBy: sum
+		sourceColumn: fiber_100g_median
+
+		annotation SummarizationSetBy = Automatic
+
+	column fiber_100g_std
+		dataType: int64
+		formatString: 0
+		lineageTag: de64ddf3-76e5-47ab-9529-5211012f6255
+		summarizeBy: sum
+		sourceColumn: fiber_100g_std
+
+		annotation SummarizationSetBy = Automatic
+
+	column salt_100g_mean
+		dataType: int64
+		formatString: 0
+		lineageTag: a4069cac-13ed-488b-8960-065eb63ca5c2
+		summarizeBy: sum
+		sourceColumn: salt_100g_mean
+
+		annotation SummarizationSetBy = Automatic
+
+	column salt_100g_median
+		dataType: int64
+		formatString: 0
+		lineageTag: 006a604b-e50a-4303-b736-f06514a0454b
+		summarizeBy: sum
+		sourceColumn: salt_100g_median
+
+		annotation SummarizationSetBy = Automatic
+
+	column salt_100g_std
+		dataType: int64
+		formatString: 0
+		lineageTag: e23b560e-6c41-4fcf-9f3d-ac002d401f99
+		summarizeBy: sum
+		sourceColumn: salt_100g_std
+
+		annotation SummarizationSetBy = Automatic
+
+	column additives_n_mean
+		dataType: int64
+		formatString: 0
+		lineageTag: 6f79043d-035a-410b-90aa-5e6b66b37353
+		summarizeBy: sum
+		sourceColumn: additives_n_mean
+
+		annotation SummarizationSetBy = Automatic
+
+	column additives_n_median
+		dataType: int64
+		formatString: 0
+		lineageTag: 43022011-e02e-4a29-8c4f-99f1014267b4
+		summarizeBy: sum
+		sourceColumn: additives_n_median
+
+		annotation SummarizationSetBy = Automatic
+
+	column additives_n_std
+		dataType: int64
+		formatString: 0
+		lineageTag: 7d91c6a6-fbb8-424d-9aed-b633115e1ff7
+		summarizeBy: sum
+		sourceColumn: additives_n_std
+
+		annotation SummarizationSetBy = Automatic
+
+	partition descriptive_by_nova_group = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("D:\PROJEK\ML-DATATALKS-CAPSTONE\reports\descriptive_by_nova_group.csv"),[Delimiter=",", Columns=28, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"actual_nova_group", Int64.Type}, {"energy_kcal_100g_mean", Int64.Type}, {"energy_kcal_100g_median", Int64.Type}, {"energy_kcal_100g_std", Int64.Type}, {"fat_100g_mean", Int64.Type}, {"fat_100g_median", Int64.Type}, {"fat_100g_std", Int64.Type}, {"saturated_fat_100g_mean", Int64.Type}, {"saturated_fat_100g_median", Int64.Type}, {"saturated_fat_100g_std", Int64.Type}, {"carbohydrates_100g_mean", Int64.Type}, {"carbohydrates_100g_median", Int64.Type}, {"carbohydrates_100g_std", Int64.Type}, {"sugars_100g_mean", Int64.Type}, {"sugars_100g_median", Int64.Type}, {"sugars_100g_std", Int64.Type}, {"proteins_100g_mean", Int64.Type}, {"proteins_100g_median", Int64.Type}, {"proteins_100g_std", Int64.Type}, {"fiber_100g_mean", Int64.Type}, {"fiber_100g_median", Int64.Type}, {"fiber_100g_std", Int64.Type}, {"salt_100g_mean", Int64.Type}, {"salt_100g_median", Int64.Type}, {"salt_100g_std", Int64.Type}, {"additives_n_mean", Int64.Type}, {"additives_n_median", Int64.Type}, {"additives_n_std", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

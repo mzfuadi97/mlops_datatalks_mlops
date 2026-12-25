@@ -1,0 +1,86 @@
+table category_summary
+	lineageTag: 11144e75-7f94-4247-9d5e-2cd67aa1f453
+
+	column main_category
+		dataType: string
+		lineageTag: 9ecd717a-132f-40bf-8907-d92852ff7aa3
+		summarizeBy: none
+		sourceColumn: main_category
+
+		annotation SummarizationSetBy = Automatic
+
+	column products
+		dataType: int64
+		formatString: 0
+		lineageTag: 5143d4bc-14a8-4662-bc2a-df67d0e367a9
+		summarizeBy: sum
+		sourceColumn: products
+
+		annotation SummarizationSetBy = Automatic
+
+	column mean_additives_n
+		dataType: int64
+		formatString: 0
+		lineageTag: 61ee0935-e8c4-4255-a6e4-b4dcd685472b
+		summarizeBy: sum
+		sourceColumn: mean_additives_n
+
+		annotation SummarizationSetBy = Automatic
+
+	column mean_energy_kcal
+		dataType: int64
+		formatString: 0
+		lineageTag: cf5cc8bd-a567-46f0-a151-78e16a18c01a
+		summarizeBy: sum
+		sourceColumn: mean_energy_kcal
+
+		annotation SummarizationSetBy = Automatic
+
+	column mean_sugars_g
+		dataType: int64
+		formatString: 0
+		lineageTag: add3ff5a-2e51-4cd7-8a0b-ff132ba3f65e
+		summarizeBy: sum
+		sourceColumn: mean_sugars_g
+
+		annotation SummarizationSetBy = Automatic
+
+	column mean_salt_g
+		dataType: int64
+		formatString: 0
+		lineageTag: ea9cb094-84b4-4646-b864-e7f8a00a4ac9
+		summarizeBy: sum
+		sourceColumn: mean_salt_g
+
+		annotation SummarizationSetBy = Automatic
+
+	column share_nova_4_pct
+		dataType: int64
+		formatString: 0
+		lineageTag: b0e7ac84-ff49-443e-a853-714477c8b6dd
+		summarizeBy: sum
+		sourceColumn: share_nova_4_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column accuracy
+		dataType: int64
+		formatString: 0
+		lineageTag: e4d3138f-4a53-4b20-b879-5fcf0f11876b
+		summarizeBy: sum
+		sourceColumn: accuracy
+
+		annotation SummarizationSetBy = Automatic
+
+	partition category_summary = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("D:\PROJEK\ML-DATATALKS-CAPSTONE\reports\category_summary.csv"),[Delimiter=",", Columns=8, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"main_category", type text}, {"products", Int64.Type}, {"mean_additives_n", Int64.Type}, {"mean_energy_kcal", Int64.Type}, {"mean_sugars_g", Int64.Type}, {"mean_salt_g", Int64.Type}, {"share_nova_4_pct", Int64.Type}, {"accuracy", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,284 @@
+table predictions_powerbi
+	lineageTag: b02b96e9-14b1-473b-b56f-3e2ee41ac7ab
+
+	/// Correct test predictions divided by all selected predictions.
+	measure 'Test Accuracy' = DIVIDE ( CALCULATE ( COUNTROWS ( 'predictions_powerbi' ), 'predictions_powerbi'[is_correct] = 1 ), COUNTROWS ( 'predictions_powerbi' ) )
+		formatString: 0.00%
+		lineageTag: 1f39b906-9f81-42ca-aad1-cb5afb705732
+
+	/// Macro-F1 reported for the selected test model.
+	measure Macro-F1 = VAR _value = MAXX ( FILTER ( 'model_info', 'model_info'[key] = "test_macro_f1" ), VALUE ( 'model_info'[value] ) ) RETURN _value
+		formatString: 0.000
+		lineageTag: 5f102dbc-b0c4-45af-9855-41a7d189185e
+
+	/// Share of selected products assigned to NOVA 4.
+	measure 'NOVA 4 Share' = DIVIDE ( CALCULATE ( COUNTROWS ( 'predictions_powerbi' ), 'predictions_powerbi'[actual_nova_group] = 4 ), COUNTROWS ( 'predictions_powerbi' ) )
+		formatString: 0.00%
+		lineageTag: 6a91990d-9f08-4714-9d8a-d68bf85223bc
+
+	/// Average additives count across selected products.
+	measure 'Avg Additives' = AVERAGE ( 'predictions_powerbi'[additives_n] )
+		formatString: 0.00
+		lineageTag: 37f9fb8a-05e0-4dbd-93df-bc4cd0d40afd
+
+	/// Share of selected products in the greater-than-90-percent confidence band.
+	measure 'High Confidence >90% Share' = DIVIDE ( CALCULATE ( COUNTROWS ( 'predictions_powerbi' ), 'predictions_powerbi'[confidence_band] = ">90%" ), COUNTROWS ( 'predictions_powerbi' ) )
+		formatString: 0.00%
+		lineageTag: 0f0626e2-55a1-4153-bafc-9ed9b2d2c5ef
+
+	/// Count of selected products predicted correctly.
+	measure Correct = CALCULATE ( COUNTROWS ( 'predictions_powerbi' ), 'predictions_powerbi'[is_correct] = 1 )
+		formatString: #,0
+		lineageTag: 05e26c91-fbd5-46f9-b55e-c085108ce5ee
+
+	/// Count of products where actual NOVA is greater than predicted NOVA.
+	measure Under-Predicted = CALCULATE ( COUNTROWS ( 'predictions_powerbi' ), 'predictions_powerbi'[actual_nova_group] > 'predictions_powerbi'[predicted_nova_group] )
+		formatString: #,0
+		lineageTag: b5f19662-ec38-4c86-bec3-6a122ffbf2a7
+
+	/// Count of products where actual NOVA is less than predicted NOVA.
+	measure Over-Predicted = CALCULATE ( COUNTROWS ( 'predictions_powerbi' ), 'predictions_powerbi'[actual_nova_group] < 'predictions_powerbi'[predicted_nova_group] )
+		formatString: #,0
+		lineageTag: 4e05a623-3c72-4d16-a651-16af1b50f21b
+
+	/// Count of products matching the current report filters.
+	measure 'Filtered Count' = COUNTROWS ( 'predictions_powerbi' )
+		formatString: #,0
+		lineageTag: 03f81a7f-adc2-479a-83a9-35b78d5f7215
+
+	/// Correct predictions divided by filtered product count.
+	measure 'Filtered Accuracy' = DIVIDE ( [Correct], [Filtered Count] )
+		formatString: 0.00%
+		lineageTag: 0fe2d9ef-fbbf-4ba5-996d-fd51f4690514
+
+	/// Count of products in scope.
+	measure 'Total Products' = COUNTROWS ( 'predictions_powerbi' )
+		formatString: #,0
+		lineageTag: 746c36d5-0192-4765-b795-6176401e43a9
+
+	column product_code
+		dataType: int64
+		formatString: 0
+		lineageTag: 8e57f2e7-210d-43dc-8cf9-c79875308ac8
+		summarizeBy: sum
+		sourceColumn: product_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column dataset_split
+		dataType: string
+		lineageTag: 4cf8972a-274a-4161-abfa-9f6ac20ac5e5
+		summarizeBy: none
+		sourceColumn: dataset_split
+
+		annotation SummarizationSetBy = Automatic
+
+	column main_category
+		dataType: string
+		lineageTag: 6f649019-ca3c-4d6a-beb3-0cd7d628bd06
+		summarizeBy: none
+		sourceColumn: main_category
+
+		annotation SummarizationSetBy = Automatic
+
+	column energy_kcal_100g
+		dataType: int64
+		formatString: 0
+		lineageTag: d2dad2f5-13a1-4648-8e9e-4855a26604d3
+		summarizeBy: sum
+		sourceColumn: energy_kcal_100g
+
+		annotation SummarizationSetBy = Automatic
+
+	column fat_100g
+		dataType: int64
+		formatString: 0
+		lineageTag: 063103ab-2e12-44fc-8035-d23b07129322
+		summarizeBy: sum
+		sourceColumn: fat_100g
+
+		annotation SummarizationSetBy = Automatic
+
+	column saturated_fat_100g
+		dataType: int64
+		formatString: 0
+		lineageTag: 8385b3ec-3980-4689-b778-969d30c83c2c
+		summarizeBy: sum
+		sourceColumn: saturated_fat_100g
+
+		annotation SummarizationSetBy = Automatic
+
+	column carbohydrates_100g
+		dataType: int64
+		formatString: 0
+		lineageTag: 7321d9e9-dba4-45a6-90b0-e8d33cb669f0
+		summarizeBy: sum
+		sourceColumn: carbohydrates_100g
+
+		annotation SummarizationSetBy = Automatic
+
+	column sugars_100g
+		dataType: int64
+		formatString: 0
+		lineageTag: ce0a0cea-33aa-42b0-af5b-b27eb3d8f7b0
+		summarizeBy: sum
+		sourceColumn: sugars_100g
+
+		annotation SummarizationSetBy = Automatic
+
+	column proteins_100g
+		dataType: int64
+		formatString: 0
+		lineageTag: 0873557e-f07a-497b-a4c5-39185ea8fe46
+		summarizeBy: sum
+		sourceColumn: proteins_100g
+
+		annotation SummarizationSetBy = Automatic
+
+	column fiber_100g
+		dataType: int64
+		formatString: 0
+		lineageTag: dbe40e3e-06c9-4514-91fa-68b823f3977c
+		summarizeBy: sum
+		sourceColumn: fiber_100g
+
+		annotation SummarizationSetBy = Automatic
+
+	column salt_100g
+		dataType: int64
+		formatString: 0
+		lineageTag: f365f19c-4dbc-422e-9e35-4c88e4847454
+		summarizeBy: sum
+		sourceColumn: salt_100g
+
+		annotation SummarizationSetBy = Automatic
+
+	column additives_n
+		dataType: int64
+		formatString: 0
+		lineageTag: 861d52bd-46f3-43d3-bca4-874e924a726d
+		summarizeBy: sum
+		sourceColumn: additives_n
+
+		annotation SummarizationSetBy = Automatic
+
+	column actual_nova_group
+		dataType: int64
+		formatString: 0
+		lineageTag: 048cef5d-1b51-492a-a5b6-2b40dd2e37a0
+		summarizeBy: none
+		sourceColumn: actual_nova_group
+
+		annotation SummarizationSetBy = Automatic
+
+	column actual_label
+		dataType: string
+		lineageTag: ca6c3801-b66c-459d-84e1-83acbd95409a
+		summarizeBy: none
+		sourceColumn: actual_label
+
+		annotation SummarizationSetBy = Automatic
+
+	column predicted_nova_group
+		dataType: int64
+		formatString: 0
+		lineageTag: 02c2e4b4-b292-48f5-912d-1a1cbb7c58b3
+		summarizeBy: sum
+		sourceColumn: predicted_nova_group
+
+		annotation SummarizationSetBy = Automatic
+
+	column predicted_label
+		dataType: string
+		lineageTag: ec642d1a-fd12-4d05-b51a-63c513592073
+		summarizeBy: none
+		sourceColumn: predicted_label
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_correct
+		dataType: int64
+		formatString: 0
+		lineageTag: 18da0979-ecfd-453e-a046-ba8793b14a69
+		summarizeBy: sum
+		sourceColumn: is_correct
+
+		annotation SummarizationSetBy = Automatic
+
+	column error_type
+		dataType: string
+		lineageTag: 0f484f1e-e9ec-4dd5-b465-e2575c3a25ad
+		summarizeBy: none
+		sourceColumn: error_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column prob_nova_1
+		dataType: double
+		lineageTag: 8848378a-69b0-4c83-a84b-2f54c3b60b84
+		summarizeBy: sum
+		sourceColumn: prob_nova_1
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column prob_nova_2
+		dataType: double
+		lineageTag: d6e76012-1b60-4e39-b56e-7dddc712f77a
+		summarizeBy: sum
+		sourceColumn: prob_nova_2
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column prob_nova_3
+		dataType: double
+		lineageTag: 2c7fb6a2-6a65-4fee-b2b9-120c7138b2cd
+		summarizeBy: sum
+		sourceColumn: prob_nova_3
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column prob_nova_4
+		dataType: double
+		lineageTag: 2a833e24-8f35-4c9b-849a-196ab2e78748
+		summarizeBy: sum
+		sourceColumn: prob_nova_4
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column prediction_confidence
+		dataType: int64
+		formatString: 0
+		lineageTag: 2a2e7eb6-c7fa-4a8b-8b71-a6f108916985
+		summarizeBy: sum
+		sourceColumn: prediction_confidence
+
+		annotation SummarizationSetBy = Automatic
+
+	column confidence_band
+		dataType: string
+		lineageTag: a2137f8e-99ba-4fa3-8d56-44ff9c738acd
+		summarizeBy: none
+		sourceColumn: confidence_band
+
+		annotation SummarizationSetBy = Automatic
+
+	partition predictions_powerbi = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("D:\PROJEK\ML-DATATALKS-CAPSTONE\reports\predictions_powerbi.csv"),[Delimiter=",", Columns=24, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"product_code", Int64.Type}, {"dataset_split", type text}, {"main_category", type text}, {"energy_kcal_100g", Int64.Type}, {"fat_100g", Int64.Type}, {"saturated_fat_100g", Int64.Type}, {"carbohydrates_100g", Int64.Type}, {"sugars_100g", Int64.Type}, {"proteins_100g", Int64.Type}, {"fiber_100g", Int64.Type}, {"salt_100g", Int64.Type}, {"additives_n", Int64.Type}, {"actual_nova_group", Int64.Type}, {"actual_label", type text}, {"predicted_nova_group", Int64.Type}, {"predicted_label", type text}, {"is_correct", Int64.Type}, {"error_type", type text}, {"prob_nova_1", type number}, {"prob_nova_2", type number}, {"prob_nova_3", type number}, {"prob_nova_4", type number}, {"prediction_confidence", Int64.Type}, {"confidence_band", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+
