@@ -1,13 +1,3 @@
----
-title: NOVA Group Predictor
-emoji: 🥫
-colorFrom: green
-colorTo: blue
-sdk: docker
-app_port: 7860
-pinned: false
----
-
 # NOVA Group Prediction — Food Processing Classification
 
 Capstone project untuk DataTalks.Club ML Zoomcamp: memprediksi **NOVA group**
@@ -258,53 +248,45 @@ python test_service.py http://127.0.0.1:9696
 
 ## 7. Deployment ke Cloud
 
-Aplikasi ini containerized dan siap di-deploy ke **Hugging Face Spaces** (SDK:
-Docker) — **gratis dan tidak memerlukan kartu kredit**.
+Aplikasi ini containerized dan siap di-deploy ke **Render** (Web Service →
+Docker) memakai free instance — **gratis dan tidak memerlukan kartu kredit**
+(kuota 750 instance-hours/bulan, 512 MB RAM, sleep setelah 15 menit idle).
+`Dockerfile` memakai `${PORT:-7860}`, sehingga otomatis mengikuti port yang
+diberikan Render.
 
-### 7.1 Deploy ke Hugging Face Spaces
+### 7.1 Deploy ke Render
 
-`Dockerfile` sudah mendengarkan di port `7860` (`${PORT:-7860}`) dan header
-YAML di atas `README.md` sudah berisi `sdk: docker` serta `app_port: 7860`.
-
-1. Buat akun di [huggingface.co](https://huggingface.co) dan buat token (Access
-   Tokens → **Write**) di *Settings*.
-2. Login dari terminal (atau set env `HF_TOKEN`):
-
+1. Push proyek ke GitHub (repo bisa public):
    ```bash
-   pip install -U "huggingface_hub[cli]"
-   huggingface-cli login
+   git remote add origin https://github.com/<username>/nova-group-predictor.git
+   git push -u origin main
    ```
-
-3. Buat Space baru (SDK Docker), lalu push isi proyek ke repo Space tersebut:
-
+2. Buka [dashboard.render.com](https://dashboard.render.com) → **New → Web Service**
+   → hubungkan repo GitHub tersebut (jika belum ada, sign up dengan akun GitHub;
+   tidak perlu kartu kredit).
+3. Isi konfigurasi:
+   - **Runtime / Language:** Docker (otomatis terdeteksi dari `Dockerfile`)
+   - **Instance Type:** Free
+   - **Region:** pilih terdekat (mis. Singapore)
+4. Klik **Deploy Web Service**. Render akan build image dan menjalankan
+   `uvicorn src.predict:app --host 0.0.0.0 --port $PORT`.
+5. Setelah status *Live*, uji dari lokal:
    ```bash
-   python -c "from huggingface_hub import create_repo; create_repo('nova-group-predictor', repo_type='space', space_sdk='docker', exist_ok=True)"
-   git init
-   git add .
-   git commit -m "NOVA group predictor - Docker Space"
-   git branch -M main
-   git remote add space https://huggingface.co/spaces/<username>/nova-group-predictor
-   git push space main
+   python test_service.py https://<nama-service>.onrender.com
    ```
+   Request pertama setelah idle bisa memakan ~1 menit untuk wake-up.
+6. Dokumentasi interaktif tersedia di `https://<nama-service>.onrender.com/docs`.
 
-   Atau lewat web UI: **New Space** → pilih SDK **Docker** → lalu upload/
-   push file proyek (pastikan `Dockerfile`, `requirements.txt`, `README.md`
-   dengan frontmatter, `src/`, `data/` ada di root Space).
-
-4. Tunggu build selesai (tab **Logs** → *Building* → *Running*).
-5. Uji service:
-
-   ```bash
-   python test_service.py https://<username>-nova-group-predictor.hf.space
-   ```
-
-6. Dokumentasi interaktif tersedia di `https://<username>-nova-group-predictor.hf.space/docs`.
+> Catatan: **Hugging Face Spaces** kini mewajibkan paket PRO untuk membuat
+> Docker/Gradio Space (free account hanya bisa Static Space), sehingga tidak
+> dipakai lagi untuk proyek ini.
 
 ### 7.2 Alternatif lain
 
-- **Fly.io / Render / Railway / Koyeb** — mendukung Docker, tetapi umumnya
-  meminta verifikasi kartu kredit.
-- **Google Cloud Run** — butuh billing account.
+- **SnapDeploy / Back4app Containers** — free tier tanpa kartu, tetapi batas
+  image/RAM kecil (256 MB) sehingga perlu image yang jauh lebih ringan.
+- **Railway** — free plan tanpa kartu ($5 kredit/bulan), service tidur saat idle.
+- **Koyeb / Fly.io / Google Cloud Run** — butuh kartu kredit / billing account.
 
 Contoh uji via curl ke URL cloud:
 
