@@ -1,0 +1,8 @@
+.venv
+venv
+__pycache__
+*.pyc
+notebooks
+test_service.py
+y_amazon-google-large.csv
+.git

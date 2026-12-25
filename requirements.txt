@@ -1,0 +1,10 @@
+pandas==2.2.0
+numpy==1.24.4
+scikit-learn==1.3.2
+xgboost==1.7.6
+fastapi==0.128.8
+uvicorn==0.39.0
+pydantic==2.7.1
+pyarrow==12.0.1
+joblib==1.3.2
+requests==2.32.5

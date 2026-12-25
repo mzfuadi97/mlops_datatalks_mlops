@@ -1,0 +1,7 @@
+y_amazon-google-large.csv
+.venv/
+venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.pytest_cache/
