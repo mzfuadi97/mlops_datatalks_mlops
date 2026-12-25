@@ -254,6 +254,15 @@ Docker) memakai free instance — **gratis dan tidak memerlukan kartu kredit**
 `Dockerfile` memakai `${PORT:-7860}`, sehingga otomatis mengikuti port yang
 diberikan Render.
 
+**Status: LIVE** — https://nova-group-predictor.onrender.com
+
+- `GET /health` → `200 {"status":"ok"}`
+- `POST /predict` → `200` (sudah diuji dengan `test_service.py`)
+- Dokumen Swagger: https://nova-group-predictor.onrender.com/docs
+
+> Free instance tidur setelah 15 menit tanpa traffic; request pertama bisa
+> memakan ~1 menit untuk bangun. Request/response memakai `render.yaml` di root.
+
 ### 7.1 Deploy ke Render
 
 1. Push proyek ke GitHub (repo bisa public):
